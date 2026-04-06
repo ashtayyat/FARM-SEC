@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FARM-SEC | نحو أمن غذائي واقتصادي ومناخي</title>
+  <meta name="description" content="FARM-SEC - منصة ذكية لمساعدة المزارعين على إدارة المخاطر وتقليل الفاقد الزراعي وتعزيز الأمن المائي والغذائي والاقتصادي">
+  <meta name="keywords" content="زراعة ذكية, أمن غذائي, إدارة مخاطر زراعية, تشخيص أمراض النباتات, آلة حاسبة زراعية">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <i class="fas fa-seedling"></i>
+      </div>
+      <div class="loader-text">FARM-SEC</div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#" class="logo" id="logo">
+        <div class="logo-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand">FARM-SEC</span>
+          <span class="tagline">Food, Agriculture, Risk Management – Security and Climate</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="active" id="nav-home">الرئيسية</a>
+        <a href="#calculator" id="nav-calculator">الحاسبة الزراعية</a>
+        <a href="#risk" id="nav-risk">إدارة المخاطر</a>
+        <a href="#diagnosis" id="nav-diagnosis">التشخيص الزراعي</a>
+        <a href="#articles" id="nav-articles">المقالات</a>
+        <a href="#about" id="nav-about">من نحن</a>
+        <a href="#" class="nav-login" id="nav-login" onclick="openLoginModal(event)">تسجيل الدخول</a>
+      </nav>
+
+      <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <img src="images/hero-bg.png" alt="خلفية زراعية" class="hero-bg">
+    <div class="hero-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-leaf"></i>
+          منصة زراعية ذكية
+        </div>
+        <h1><span>FARM-SEC</span><br>تحصين الغذاء، الاقتصاد، البيئة</h1>
+        <p class="hero-description">
+          منصة ذكية لمساعدة المزارعين على إدارة المخاطر وتقليل الفاقد الزراعي وتعزيز الأمن المائي والغذائي والاقتصادي
+        </p>
+        <div class="hero-buttons">
+          <a href="#calculator" class="btn btn-primary" id="hero-cta">
+            <i class="fas fa-rocket"></i>
+            ابدأ باستخدام FARM-SEC الآن
+          </a>
+          <a href="#about" class="btn btn-outline" id="hero-learn-more">
+            <i class="fas fa-play-circle"></i>
+            تعرف علينا
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="number" data-target="5000">0</span>
+            <span class="label">مزارع مستفيد</span>
+          </div>
+          <div class="hero-stat">
+            <span class="number" data-target="120">0</span>
+            <span class="label">محصول مدعوم</span>
+          </div>
+          <div class="hero-stat">
+            <span class="number" data-target="30">0</span>
+            <span class="label">% تقليل هدر</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/smart-farming.png" alt="الزراعة الذكية">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEARCH SECTION ===== -->
+  <div class="search-section">
+    <div class="container">
+      <div class="search-bar" id="searchBar">
+        <input type="text" placeholder="ابحث عن نصائح زراعية ذكية..." id="searchInput">
+        <button type="button" id="searchButton">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES GRID ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll" id="feature-calculator">
+          <div class="feature-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>آلة حاسبة زراعية</h3>
+          <p>أدوات ذكية لحساب احتياجات المزرعة من المياه والمحاصيل</p>
+        </div>
+        <div class="feature-card animate-on-scroll" id="feature-risk">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>تنبيهات الطقس والمخاطر</h3>
+          <p>مراقبة الطقس والتنبيه لمخاطر مبكرة</p>
+        </div>
+        <div class="feature-card animate-on-scroll" id="feature-articles">
+          <div class="feature-icon">
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <h3>مقالات وتقارير</h3>
+          <p>أدلة شاملة حول الممارسات الزراعية وأحدث التقنيات</p>
+        </div>
+        <div class="feature-card animate-on-scroll" id="feature-diagnosis">
+          <div class="feature-icon">
+            <i class="fas fa-microscope"></i>
+          </div>
+          <h3>تشخيص الأمراض الزراعية</h3>
+          <p>تحليل بصري لتحديد الأمراض واقتراح العلاج</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALCULATOR SECTION ===== -->
+  <section class="calculator" id="calculator">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>الآلة الحاسبة الزراعية</h2>
+        <p>أدخل بيانات مزرعتك واحصل على توصيات دقيقة لتحسين الإنتاج</p>
+      </div>
+      <div class="calculator-wrapper">
+        <div class="calc-form animate-on-scroll" id="calcForm">
+          <h3><i class="fas fa-calculator"></i> أدخل بيانات المزرعة</h3>
+          <div class="form-group">
+            <label for="cropType">نوع المحصول</label>
+            <select id="cropType">
+              <option value="">اختر نوع المحصول</option>
+              <option value="wheat">القمح</option>
+              <option value="rice">الأرز</option>
+              <option value="corn">الذرة</option>
+              <option value="tomato">الطماطم</option>
+              <option value="potato">البطاطس</option>
+              <option value="olive">الزيتون</option>
+              <option value="date">التمور</option>
+              <option value="citrus">الحمضيات</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="landArea">مساحة الأرض (هكتار)</label>
+            <input type="number" id="landArea" placeholder="أدخل مساحة الأرض بالهكتار" min="0.1" step="0.1">
+          </div>
+          <div class="form-group">
+            <label for="location">الموقع الجغرافي</label>
+            <select id="location">
+              <option value="">اختر الموقع</option>
+              <option value="arid">مناخ جاف</option>
+              <option value="semi-arid">مناخ شبه جاف</option>
+              <option value="mediterranean">مناخ متوسطي</option>
+              <option value="tropical">مناخ استوائي</option>
+              <option value="temperate">مناخ معتدل</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="soilType">نوع التربة</label>
+            <select id="soilType">
+              <option value="">اختر نوع التربة</option>
+              <option value="clay">طينية</option>
+              <option value="sandy">رملية</option>
+              <option value="loamy">صفراء (طميية)</option>
+              <option value="silt">غرينية</option>
+            </select>
+          </div>
+          <button class="btn btn-green calc-submit" id="calcSubmit" onclick="calculateResults()">
+            <i class="fas fa-chart-line"></i>
+            احسب التوصيات
+          </button>
+        </div>
+
+        <div class="calc-results animate-on-scroll" id="calcResults">
+          <h3><i class="fas fa-chart-bar"></i> نتائج التحليل</h3>
+          <div id="resultsContainer">
+            <div class="result-card">
+              <div class="result-icon"><i class="fas fa-tint"></i></div>
+              <div class="result-info">
+                <h4>كمية المياه المطلوبة</h4>
+                <p id="waterResult">أدخل البيانات للحصول على النتائج</p>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-icon"><i class="fas fa-shower"></i></div>
+              <div class="result-info">
+                <h4>نوع الري المناسب</h4>
+                <p id="irrigationResult">—</p>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-icon"><i class="fas fa-seedling"></i></div>
+              <div class="result-info">
+                <h4>كمية البذور</h4>
+                <p id="seedResult">—</p>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-icon"><i class="fas fa-flask"></i></div>
+              <div class="result-info">
+                <h4>التسميد الموصى به</h4>
+                <p id="fertilizerResult">—</p>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-icon"><i class="fas fa-lightbulb"></i></div>
+              <div class="result-info">
+                <h4>توصيات إضافية</h4>
+                <p id="tipsResult">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RISK MANAGEMENT ===== -->
+  <section class="risk-management" id="risk">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>إدارة المخاطر الزراعية</h2>
+        <p>نظام متكامل لرصد المخاطر وتقديم تنبيهات مبكرة للمزارعين</p>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card weather animate-on-scroll" id="risk-weather">
+          <div class="risk-card-icon">
+            <i class="fas fa-cloud-sun-rain"></i>
+          </div>
+          <h3>تنبيهات الطقس</h3>
+          <ul class="risk-list">
+            <li><i class="fas fa-temperature-high"></i> رصد درجات الحرارة القصوى</li>
+            <li><i class="fas fa-wind"></i> تحذيرات الرياح والعواصف</li>
+            <li><i class="fas fa-cloud-rain"></i> توقعات هطول الأمطار</li>
+            <li><i class="fas fa-snowflake"></i> تنبيهات الصقيع المبكر</li>
+            <li><i class="fas fa-sun"></i> مؤشرات الجفاف والحرارة</li>
+          </ul>
+        </div>
+        <div class="risk-card disease animate-on-scroll" id="risk-disease">
+          <div class="risk-card-icon">
+            <i class="fas fa-virus"></i>
+          </div>
+          <h3>تحذيرات من الأمراض</h3>
+          <ul class="risk-list">
+            <li><i class="fas fa-bug"></i> رصد الآفات الموسمية</li>
+            <li><i class="fas fa-biohazard"></i> تنبيهات الأمراض الفطرية</li>
+            <li><i class="fas fa-bacteria"></i> مراقبة البكتيريا الضارة</li>
+            <li><i class="fas fa-exclamation-triangle"></i> إنذارات وبائية مبكرة</li>
+            <li><i class="fas fa-map-marked-alt"></i> خرائط انتشار الأمراض</li>
+          </ul>
+        </div>
+        <div class="risk-card tips animate-on-scroll" id="risk-tips">
+          <div class="risk-card-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>نصائح وقائية</h3>
+          <ul class="risk-list">
+            <li><i class="fas fa-check-circle"></i> جداول الرش الوقائي</li>
+            <li><i class="fas fa-check-circle"></i> تناوب المحاصيل الأمثل</li>
+            <li><i class="fas fa-check-circle"></i> إدارة التربة الصحية</li>
+            <li><i class="fas fa-check-circle"></i> التحكم البيولوجي بالآفات</li>
+            <li><i class="fas fa-check-circle"></i> أفضل مواعيد الزراعة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIAGNOSIS SECTION ===== -->
+  <section class="diagnosis" id="diagnosis">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>التشخيص الزراعي الذكي</h2>
+        <p>حدد أمراض النباتات واحصل على اقتراحات العلاج بتقنيات الذكاء الاصطناعي</p>
+      </div>
+      <div class="diagnosis-wrapper">
+        <div class="diagnosis-content animate-on-scroll">
+          <h3>اكتشف أمراض النباتات في ثوانٍ</h3>
+          <p>
+            استخدم تقنيات الذكاء الاصطناعي لتحليل صور النباتات وتحديد الأمراض بدقة عالية. احصل على توصيات علاجية فورية لحماية محاصيلك.
+          </p>
+          <div class="diagnosis-steps">
+            <div class="diagnosis-step" id="step-upload">
+              <div class="step-number">١</div>
+              <div class="step-info">
+                <h4>ارفع صورة النبات</h4>
+                <p>التقط صورة واضحة للأوراق أو الثمار المصابة</p>
+              </div>
+            </div>
+            <div class="diagnosis-step" id="step-analyze">
+              <div class="step-number">٢</div>
+              <div class="step-info">
+                <h4>تحليل وتشخيص</h4>
+                <p>يقوم النظام بتحليل الصورة وتحديد المرض</p>
+              </div>
+            </div>
+            <div class="diagnosis-step" id="step-treat">
+              <div class="step-number">٣</div>
+              <div class="step-info">
+                <h4>اقتراح العلاج</h4>
+                <p>احصل على خطة علاجية مفصلة وتوصيات وقائية</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="diagnosis-image animate-on-scroll">
+          <img src="images/plant-diagnosis.png" alt="تشخيص أمراض النباتات">
+          <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>اسحب الصورة هنا أو <span>اختر ملف</span></p>
+            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WASTE REDUCTION ===== -->
+  <section class="waste-reduction" id="waste">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>تقليل الهدر الزراعي</h2>
+        <p>نصائح وحلول عملية من الزراعة حتى التسويق لتقليل الفاقد</p>
+      </div>
+      <div class="waste-wrapper">
+        <div class="waste-image animate-on-scroll">
+          <img src="images/waste-reduction.png" alt="تقليل الهدر الزراعي">
+        </div>
+        <div class="waste-content animate-on-scroll">
+          <h3>حلول ذكية لتقليل الفاقد الزراعي</h3>
+          <p>
+            نقدم مجموعة شاملة من النصائح والحلول العملية التي تساعد المزارعين على تقليل الهدر في كل مرحلة من مراحل الإنتاج الزراعي.
+          </p>
+          <div class="waste-tips">
+            <div class="waste-tip" id="tip-harvest">
+              <i class="fas fa-hand-holding-seedling"></i>
+              <div>
+                <h4>تحسين الحصاد</h4>
+                <p>أفضل أوقات وتقنيات الحصاد لضمان الجودة</p>
+              </div>
+            </div>
+            <div class="waste-tip" id="tip-storage">
+              <i class="fas fa-warehouse"></i>
+              <div>
+                <h4>تحسين التخزين</h4>
+                <p>ظروف التخزين المثالية لكل نوع من المحاصيل</p>
+              </div>
+            </div>
+            <div class="waste-tip" id="tip-transport">
+              <i class="fas fa-truck"></i>
+              <div>
+                <h4>تحسين النقل</h4>
+                <p>طرق نقل آمنة تحافظ على جودة المنتجات</p>
+              </div>
+            </div>
+            <div class="waste-tip" id="tip-market">
+              <i class="fas fa-store"></i>
+              <div>
+                <h4>التسويق الذكي</h4>
+                <p>استراتيجيات تسويقية تقلل من الفاقد وتزيد الأرباح</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLES SECTION ===== -->
+  <section class="articles" id="articles">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>المقالات والتقارير</h2>
+        <p>أحدث المقالات والأبحاث في مجال الزراعة الذكية والتقنيات الحديثة</p>
+      </div>
+      <div class="articles-grid">
+        <div class="article-card animate-on-scroll" id="article-1">
+          <div class="article-image">
+            <img src="images/smart-farming.png" alt="الزراعة الذكية">
+            <span class="article-tag">تقنيات زراعية</span>
+          </div>
+          <div class="article-body">
+            <span class="article-date"><i class="fas fa-calendar-alt"></i> ٦ أبريل ٢٠٢٦</span>
+            <h3>مستقبل الزراعة الذكية: كيف تغير التكنولوجيا وجه الزراعة</h3>
+            <p>نظرة شاملة على أحدث التقنيات المستخدمة في الزراعة الحديثة وتأثيرها على الإنتاجية والاستدامة.</p>
+            <a href="#" class="article-link">
+              اقرأ المزيد
+              <i class="fas fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+        <div class="article-card animate-on-scroll" id="article-2">
+          <div class="article-image">
+            <img src="images/plant-diagnosis.png" alt="أمراض النباتات">
+            <span class="article-tag">صحة النبات</span>
+          </div>
+          <div class="article-body">
+            <span class="article-date"><i class="fas fa-calendar-alt"></i> ٣ أبريل ٢٠٢٦</span>
+            <h3>دليل شامل لتشخيص أمراض القمح وطرق العلاج الفعالة</h3>
+            <p>تعرف على أكثر الأمراض شيوعاً في محاصيل القمح وكيفية تشخيصها مبكراً وعلاجها بكفاءة.</p>
+            <a href="#" class="article-link">
+              اقرأ المزيد
+              <i class="fas fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+        <div class="article-card animate-on-scroll" id="article-3">
+          <div class="article-image">
+            <img src="images/waste-reduction.png" alt="تقليل الهدر">
+            <span class="article-tag">نصائح مناخية</span>
+          </div>
+          <div class="article-body">
+            <span class="article-date"><i class="fas fa-calendar-alt"></i> ١ أبريل ٢٠٢٦</span>
+            <h3>استراتيجيات التكيف مع التغير المناخي في الزراعة العربية</h3>
+            <p>كيف يمكن للمزارعين العرب التكيف مع التحديات المناخية وحماية محاصيلهم من التقلبات الجوية.</p>
+            <a href="#" class="article-link">
+              اقرأ المزيد
+              <i class="fas fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SMART RECOMMENDATIONS ===== -->
+  <section class="recommendations" id="recommendations">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>التوصيات الذكية</h2>
+        <p>اقتراح محاصيل مناسبة حسب الموقع والمناخ بتقنيات متقدمة</p>
+      </div>
+      <div class="recommendations-content">
+        <div class="rec-card animate-on-scroll" id="rec-climate">
+          <div class="rec-card-header">
+            <div class="rec-icon"><i class="fas fa-cloud-sun"></i></div>
+            <h3>توصيات حسب المناخ</h3>
+          </div>
+          <p>نحلل البيانات المناخية لمنطقتك لاقتراح أفضل المحاصيل المناسبة للزراعة في كل موسم.</p>
+          <div class="rec-tags">
+            <span class="rec-tag">مناخ جاف</span>
+            <span class="rec-tag">مناخ متوسطي</span>
+            <span class="rec-tag">مناخ استوائي</span>
+          </div>
+        </div>
+        <div class="rec-card animate-on-scroll" id="rec-soil">
+          <div class="rec-card-header">
+            <div class="rec-icon"><i class="fas fa-mountain"></i></div>
+            <h3>توصيات حسب التربة</h3>
+          </div>
+          <p>تحليل نوع التربة وخصائصها لتحديد المحاصيل الأنسب التي تحقق أعلى إنتاجية.</p>
+          <div class="rec-tags">
+            <span class="rec-tag">تربة طينية</span>
+            <span class="rec-tag">تربة رملية</span>
+            <span class="rec-tag">تربة طميية</span>
+          </div>
+        </div>
+        <div class="rec-card animate-on-scroll" id="rec-water">
+          <div class="rec-card-header">
+            <div class="rec-icon"><i class="fas fa-water"></i></div>
+            <h3>إدارة الموارد المائية</h3>
+          </div>
+          <p>توصيات ذكية لاستخدام المياه بكفاءة وتحديد أنظمة الري الأنسب لكل محصول.</p>
+          <div class="rec-tags">
+            <span class="rec-tag">ري بالتنقيط</span>
+            <span class="rec-tag">ري بالرش</span>
+            <span class="rec-tag">ري سطحي</span>
+          </div>
+        </div>
+        <div class="rec-card animate-on-scroll" id="rec-market">
+          <div class="rec-card-header">
+            <div class="rec-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3>توصيات اقتصادية</h3>
+          </div>
+          <p>تحليل السوق والأسعار لتوجيه المزارعين نحو المحاصيل الأكثر ربحية في المنطقة.</p>
+          <div class="rec-tags">
+            <span class="rec-tag">تحليل السوق</span>
+            <span class="rec-tag">الأسعار</span>
+            <span class="rec-tag">الربحية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2>من نحن</h2>
+        <p>تعرف على رؤيتنا ومهمتنا في تحقيق الأمن الغذائي</p>
+      </div>
+      <div class="about-wrapper">
+        <div class="about-content animate-on-scroll">
+          <h3>FARM-SEC — رؤية مستقبلية للزراعة</h3>
+          <p>
+            FARM-SEC هي منصة متكاملة تهدف إلى تمكين المزارعين من خلال التكنولوجيا الحديثة والذكاء الاصطناعي. نعمل على تحقيق الأمن الغذائي والاقتصادي والمناخي من خلال حلول زراعية ذكية ومبتكرة.
+          </p>
+          <p>
+            نؤمن بأن التكنولوجيا يمكن أن تحدث ثورة في الزراعة العربية، وأن كل مزارع يستحق الوصول إلى أدوات ذكية تساعده على زيادة إنتاجيته وتقليل المخاطر.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <i class="fas fa-brain"></i>
+              <span>ذكاء اصطناعي متقدم</span>
+            </div>
+            <div class="about-feature">
+              <i class="fas fa-globe-africa"></i>
+              <span>تغطية إقليمية شاملة</span>
+            </div>
+            <div class="about-feature">
+              <i class="fas fa-hands-helping"></i>
+              <span>دعم فني مستمر</span>
+            </div>
+            <div class="about-feature">
+              <i class="fas fa-sync-alt"></i>
+              <span>تحديثات مستمرة</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-stats animate-on-scroll">
+          <div class="about-stat-card" id="stat-farmers">
+            <span class="stat-number" data-target="5000">0</span>
+            <span class="stat-label">مزارع مستفيد</span>
+          </div>
+          <div class="about-stat-card" id="stat-crops">
+            <span class="stat-number" data-target="120">0</span>
+            <span class="stat-label">محصول مدعوم</span>
+          </div>
+          <div class="about-stat-card" id="stat-accuracy">
+            <span class="stat-number" data-target="95">0</span>
+            <span class="stat-label">% دقة التشخيص</span>
+          </div>
+          <div class="about-stat-card" id="stat-regions">
+            <span class="stat-number" data-target="15">0</span>
+            <span class="stat-label">منطقة مغطاة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <div class="logo-text">
+              <span class="brand">FARM-SEC</span>
+              <span class="tagline">Food, Agriculture, Risk Management</span>
+            </div>
+          </a>
+          <p>
+            منصة ذكية متكاملة لتمكين المزارعين وتعزيز الأمن الغذائي والاقتصادي والمناخي باستخدام أحدث تقنيات الذكاء الاصطناعي.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="فيسبوك" id="social-facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="تويتر" id="social-twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="يوتيوب" id="social-youtube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="انستجرام" id="social-instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="لينكد إن" id="social-linkedin"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#hero"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+            <li><a href="#calculator"><i class="fas fa-chevron-left"></i> الآلة الحاسبة</a></li>
+            <li><a href="#risk"><i class="fas fa-chevron-left"></i> إدارة المخاطر</a></li>
+            <li><a href="#diagnosis"><i class="fas fa-chevron-left"></i> التشخيص الزراعي</a></li>
+            <li><a href="#articles"><i class="fas fa-chevron-left"></i> المقالات</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>خدماتنا</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> تشخيص الأمراض</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> توصيات ذكية</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> تقليل الهدر</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> تنبيهات الطقس</a></li>
+            <li><a href="#"><i class="fas fa-chevron-left"></i> تقارير زراعية</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>تواصل معنا</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> المملكة العربية السعودية، الرياض</li>
+            <li><i class="fas fa-phone-alt"></i> <span dir="ltr">+966 50 000 0000</span></li>
+            <li><i class="fas fa-envelope"></i> info@farm-sec.com</li>
+            <li><i class="fas fa-clock"></i> الأحد - الخميس: ٨ص - ٥م</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© ٢٠٢٦ <span>FARM-SEC</span>. جميع الحقوق محفوظة. صُنع بـ ❤️ لمستقبل أفضل للزراعة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" id="modalClose" onclick="closeLoginModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2>تسجيل الدخول</h2>
+      <p class="modal-subtitle">مرحباً بك في FARM-SEC</p>
+      <div class="form-group">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" placeholder="أدخل بريدك الإلكتروني">
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">كلمة المرور</label>
+        <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-green" style="width:100%;justify-content:center;" id="loginSubmit" onclick="handleLogin()">
+          <i class="fas fa-sign-in-alt"></i>
+          دخول
+        </button>
+      </div>
+      <div class="modal-footer">
+        ليس لديك حساب؟ <a href="#">إنشاء حساب جديد</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="script.js"></script>
+</body>
+</html>
